@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "workloom.product/v1",
+  "productId": "workroom-hotel-orca",
+  "role": "industry",
+  "displayName": "Workroom Hotel ORCA",
+  "packageName": "workloom-hotel",
+  "repository": "geniusdapeng-collab/workroom-hotel-orca",
+  "defaultBundle": "hotel",
+  "demoWorkspaceSlug": "yunqi-hotel",
+  "demoMemberNo": "MEM-001",
+  "release": {
+    "appId": "com.workroom.hotel.orca",
+    "channel": "stable",
+    "artifactPrefix": "Workroom.Hotel.ORCA",
+    "website": "apps/site"
+  },
+  "desktop": {
+    "portOffset": 510
+  },
+  "clients": {
+    "bPc": { "enabled": true, "entry": "apps/web" },
+    "bMobile": { "enabled": true, "entry": "apps/webb" },
+    "cMobile": { "enabled": true, "entry": "apps/webc" }
+  }
+}

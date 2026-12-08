@@ -1,0 +1,107 @@
+{
+  "workspaceKey": "default",
+  "brandName": "酒店服务中心",
+  "agentName": "服务助手",
+  "logoText": "旅",
+  "theme": {
+    "primary": "#8A5A00",
+    "secondary": "#00647A"
+  },
+  "welcomeText": "您好，欢迎来到{brand}。我是智能服务前台{agent}，可以帮您查订单、叫送物、报维修，也可以解答酒店服务问题。",
+  "quickReplies": [
+    {
+      "label": "查订单",
+      "sendText": "帮我查一下我的订单"
+    },
+    {
+      "label": "送物服务",
+      "serviceKind": "delivery"
+    },
+    {
+      "label": "维修报修",
+      "serviceKind": "repair"
+    },
+    {
+      "label": "常见问题",
+      "sendText": "早餐几点开始？停车和退房怎么安排？"
+    }
+  ],
+  "serviceEntries": [
+    {
+      "kind": "delivery",
+      "title": "送物服务",
+      "desc": "毛巾、水、牙具等送到房间",
+      "icon": "送",
+      "sla": "处理进度以受理回执为准",
+      "titlePlaceholder": "例如：补充两瓶矿泉水"
+    },
+    {
+      "kind": "repair",
+      "title": "维修报修",
+      "desc": "设施故障一键报修",
+      "icon": "修",
+      "sla": "处理进度以受理回执为准",
+      "titlePlaceholder": "例如：空调制冷效果差"
+    },
+    {
+      "kind": "complaint",
+      "title": "投诉建议",
+      "desc": "您的意见让我们更好",
+      "icon": "诉",
+      "sla": "处理进度以受理回执为准",
+      "titlePlaceholder": "请描述您的意见"
+    },
+    {
+      "kind": "other",
+      "title": "其他需求",
+      "desc": "更多个性化服务",
+      "icon": "他",
+      "sla": "处理进度以受理回执为准",
+      "titlePlaceholder": "请描述您的需求"
+    }
+  ],
+  "profile": {
+    "identityBinding": true,
+    "membership": true,
+    "orders": true,
+    "labels": {
+      "identity": "住客身份",
+      "membership": "住客权益",
+      "points": "会员积分",
+      "orders": "近期订单",
+      "emptyOrders": "暂无酒店订单"
+    }
+  },
+  "enableTabs": [
+    "chat",
+    "service",
+    "tickets",
+    "messages",
+    "me"
+  ],
+  "supportPhone": "",
+  "safeTerms": [
+    "OCC",
+    "ADR",
+    "RevPAR",
+    "WiFi",
+    "PMS",
+    "OTA",
+    "SOP",
+    "SLA",
+    "SPA",
+    "FAQ",
+    "Yunqi-Hotel",
+    "MQL",
+    "CPL",
+    "ROI",
+    "OKR"
+  ],
+  "projection": {
+    "bundleId": "hotel",
+    "bundleVersion": "3.3.0",
+    "contractVersion": "2.0.0",
+    "uiVersion": "0.1.19",
+    "manifestDigest": "e9ea6d8b3efd10d4a614f0f1aa77a5d098d493cb81e12d45765be6b345aa4dd7"
+  }
+}
