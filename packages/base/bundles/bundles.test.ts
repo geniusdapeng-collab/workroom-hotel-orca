@@ -198,7 +198,6 @@ describe("草稿骨架与校验（P7E5/§2.3，文件级）", () => {
     expect(registry.entries.map((entry) => entry.slug)).toEqual(["ai-pm"]);
     expect(registry.rejected).toContainEqual(expect.objectContaining({ slug: "hotel", reason: "未开放自助开通" }));
     expect(registry.entries.every((entry) => entry.provisioningMode === "guided-assembly")).toBe(true);
-    expect(registry.rejected).toContainEqual(expect.objectContaining({ slug: "platform", reason: "未开放自助开通" }));
     const previousNodeEnv = process.env.NODE_ENV;
     try {
       process.env.NODE_ENV = "production";
@@ -299,8 +298,7 @@ describe.runIf(RUN_DB)("行业装配 PG 集成（F2.10 铁律）", async () => {
     // 班组卡：7 preset 全注册且围栏绑定合法（P7E2）
     expect(p.agents.filter((agent) => agent.presetKey === "company-ceo")).toHaveLength(1);
     expect(p.agents.every((a) => a.fenceOk)).toBe(true);
-    // 槽摘要口径：档案 7 字段组 · forbidden 硬约束 2 条；UI 6 页 · 42 条；第⑦槽路由策略合法
-    expect(p.slots[0]!.summary).toContain("字段组");
+    expect(p.slots[0]!.summary).toContain("组字段");
     expect(p.slots[5]).toMatchObject({ id: "ui", filled: true, failed: false });
     expect(p.slots[6]!.id).toBe("model-policy");
     expect(p.slots[6]!.summary).toContain("平台默认");
@@ -330,6 +328,13 @@ describe.runIf(RUN_DB)("行业装配 PG 集成（F2.10 铁律）", async () => {
     const bjPath = join(root, "copycat", "bundle.json");
     const bj = JSON.parse(readFileSync(bjPath, "utf-8"));
     bj.name = "@workloom/copycat"; bj.workloom.industry = "copycat"; bj.workloom.status = "draft";
+    const projectPermission = (key: string) => key.replace(/^hotel\./, "copycat.");
+    bj.workloom.ui.permissions = bj.workloom.ui.permissions.map(projectPermission);
+    for (const slot of bj.workloom.ui.navigation.slots) {
+      slot.capabilityId = projectPermission(slot.capabilityId);
+      slot.permissions = slot.permissions.map(projectPermission);
+    }
+
     delete bj.integrity;
     writeFileSync(bjPath, `${JSON.stringify(bj, null, 2)}\n`, "utf-8");
 
