@@ -57,7 +57,7 @@ import {
 import { creditsRouter, modelFeedbackRouter } from "./credits-router.js";
 import { overlayRouter } from "./overlay-router.js";
 import { accountsRouter } from "./accounts-router.js";
-import { searchKB } from "../service/kb.js";
+import { applyKbPublishAfterApproval, searchKB } from "../service/kb.js";
 import { acquisitionQuestPlanner } from "../industry/hotel/acquisition-planner.js";
 import { runRouterReviewBeat } from "@workloom/base/model-router";
 import {
@@ -1429,6 +1429,9 @@ const approvalsRouter = router({
           input.approvalId,
           { type: input.gesture, reasonEnum: input.reasonEnum, reasonText: input.reasonText, editedAfter: input.editedAfter, editKind: input.editKind },
         );
+        if (["approved", "edited", "rejected"].includes(res.status)) {
+          await applyKbPublishAfterApproval(scopeOf(ctx.identity), input.approvalId);
+        }
         // E1 联调接线（PF.5/F2.4）：fence.rule.propose 手势通过 → 激活规则版本
         if (!res.deduped && res.status === "approved") {
           await activateFenceRuleAfterApproval(scopeOf(ctx.identity), input.approvalId);
@@ -1480,6 +1483,7 @@ const approvalsRouter = router({
         // E1 联调接线（PF.5/F2.4）：批量采纳通过项同样触发围栏激活接线（防御性；围栏提案标记 high_risk 本不可批量）
         for (const id of res.approved) {
           await activateFenceRuleAfterApproval(scopeOf(ctx.identity), id);
+          await applyKbPublishAfterApproval(scopeOf(ctx.identity), id);
         }
         return res;
       } catch (err) {

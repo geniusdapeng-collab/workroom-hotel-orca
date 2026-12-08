@@ -1268,16 +1268,22 @@ async function main(): Promise<void> {
       new Date(Date.now() - 45 * 86400000).toISOString(), new Date(Date.now() - 86400000).toISOString()],
   );
   await svcQ(
-    `INSERT INTO demo_members (workspace_id, member_id, name, tier, points)
+    `INSERT INTO demo_members (workspace_id, member_id, name, phone, tier, points)
      VALUES
-       ($1, 'M-PLAT-20888', '王总', '白金卡', 26800),
-       ($1, 'M-GOLD-31520', '李女士', '金卡', 9800)
-     ON CONFLICT (workspace_id, member_id) DO NOTHING`,
+       ($1, 'M-1001', '张伟', '13800000001', '金卡', 2680),
+       ($1, 'M-1002', '刘芳', '13800000002', '银卡', 860),
+       ($1, 'M-PLAT-20888', '王总', NULL, '白金卡', 26800),
+       ($1, 'M-GOLD-31520', '李女士', NULL, '金卡', 9800)
+     ON CONFLICT (workspace_id, member_id) DO UPDATE
+       SET phone=COALESCE(demo_members.phone, EXCLUDED.phone)`,
     [WS_ID],
   );
   await svcQ(
     `INSERT INTO demo_orders (workspace_id, order_id, member_id, room_type, check_in, check_out, amount_fen, status)
      VALUES
+       ($1, 'O-20260820-001', 'M-1001', '豪华大床房', '2026-08-21', '2026-08-23', 117600, '已确认'),
+       ($1, 'O-20260818-002', 'M-1001', '行政双床房', '2026-08-18', '2026-08-19', 68800, '已完成'),
+       ($1, 'O-20260822-003', 'M-1002', '山景大床房', '2026-08-25', '2026-08-26', 52800, '已确认'),
        ($1, 'YQ-20260824-108', 'M-PLAT-20888', '行政大床房', $2, $3, 326400, '在住'),
        ($1, 'YQ-20260822-076', 'M-GOLD-31520', '亲子主题房', $4, $5, 197600, '在住'),
        ($1, 'YQ-20260810-033', 'M-PLAT-20888', '行政大床房', $6, $7, 108800, '已退房')
